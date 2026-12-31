@@ -2,8 +2,8 @@ const DEFAULT_STORE_CONFIG = {
   name: "Pet Supplies Plus Battle Creek",
   legalName: "Battle Creek Pets LLC",
   location: "Battle Creek",
-  payMin: 13.73,
-  payMax: 13.73,
+  payMin: 15.00,
+  payMax: 15.00,
   minimumHoursNeeded: 12,
   maximumHoursOffered: 35,
   employmentType: "Part-time",
@@ -376,22 +376,22 @@ function renderBasicStep() {
     </div>
     <div class="step-section">
       <div class="section-callout">
-        <h4>Age</h4>
-        <p>Select one option below.</p>
+        <h4>Age Verification (Michigan Work Permit Rules)</h4>
+        <p>Used only to verify whether Michigan Youth Employment Standards Act (YESA) work-permit and scheduling rules apply.</p>
       </div>
       <div class="choice-grid">
         <div class="choice-card">
           <input id="ageBand-18plus" type="radio" name="ageBand" value="18+" ${formState.ageBand === "18+" ? "checked" : ""}>
           <label for="ageBand-18plus">
-            <h4>I am at least 18 years old</h4>
-            <p>Preferred for open availability and standard retail scheduling.</p>
+            <h4>I am 18 years of age or older</h4>
+            <p>No Michigan youth work permit required.</p>
           </label>
         </div>
         <div class="choice-card">
           <input id="ageBand-under18" type="radio" name="ageBand" value="16-17" ${formState.ageBand === "16-17" ? "checked" : ""}>
           <label for="ageBand-under18">
-            <h4>I am 16-17 years old</h4>
-            <p>Still eligible to apply; schedule options follow student/minor work rules.</p>
+            <h4>I am 16–17 years old</h4>
+            <p>Eligible to apply; Michigan YESA work permit (YEPP) and school-year hour rules apply.</p>
           </label>
         </div>
       </div>
@@ -406,7 +406,7 @@ function renderBasicStep() {
           <input id="authorized-yes" type="radio" name="authorized" value="yes" ${formState.authorized === "yes" ? "checked" : ""}>
           <label for="authorized-yes">
             <h4>I am legally authorized to work in the U.S.</h4>
-            <p>This is required before a job offer can be made.</p>
+            <p>If hired, you will be required to verify identity and employment eligibility (Form I-9) within 3 business days of starting.</p>
           </label>
         </div>
         <div class="choice-card">
@@ -432,7 +432,7 @@ function renderRoleSummary(position) {
 
 function renderAvailabilityStep() {
   return `
-    <div class="helper-banner">Weekend coverage is essential for retail store operations. Having regular availability on Saturday, Sunday, or weekend evenings is key to joining our team.</div>
+    <div class="helper-banner">Weekend coverage is essential for retail store operations. Having regular availability on Saturday, Sunday, or weekend evenings is key to joining our team. Reasonable accommodations for religious observance or disability are considered—please let us know during the hiring process.</div>
     <div class="field-grid triple">
       <div class="field">
         <label for="hoursWanted">How many hours per week are you seeking?</label>
@@ -548,21 +548,21 @@ function renderFitStep() {
     <div class="helper-banner">${escapeHtml(roleLead)}</div>
     <div class="step-section">
       <div class="section-callout">
-        <h4>Physical and store duties</h4>
-        <p>Select one option below.</p>
+        <h4>Essential Physical &amp; Store Duties</h4>
+        <p>Can you perform the essential physical functions of this role (standing/walking, lifting/carrying pet food bags and litter up to 50 lbs, stocking, cleaning, and using safety rolling ladders), <strong>with or without reasonable accommodation</strong>?</p>
       </div>
       <div class="choice-grid">
         <label class="choice-card" for="canLift-yes">
           <input id="canLift-yes" type="radio" name="canLift" value="yes" ${formState.canLift === "yes" ? "checked" : ""}>
           <span>
-            <h4>I am comfortable with lifting, stocking, cleaning, being on my feet, handling heavy pet food bags (up to 50 lbs), and climbing ladders.</h4>
-            <p>This includes handling pet food bags, helping neighbors with carry-outs, and supporting day-to-day store duties.</p>
+            <h4>Yes, I can perform these essential duties with or without reasonable accommodation.</h4>
+            <p>Includes handling pet food bags, helping neighbors with carry-outs, and supporting day-to-day store duties.</p>
           </span>
         </label>
         <label class="choice-card" for="canLift-no">
           <input id="canLift-no" type="radio" name="canLift" value="no" ${formState.canLift === "no" ? "checked" : ""}>
           <span>
-            <h4>Those duties would be difficult for me.</h4>
+            <h4>No, I am unable to perform these essential duties even with reasonable accommodation.</h4>
             <p>We ask this up front so both sides are clear on essential job requirements.</p>
           </span>
         </label>
@@ -617,7 +617,7 @@ function renderReviewStep() {
         <li>Role selected: ${escapeHtml(formState.position || "Not selected")}</li>
         <li>Experience track: ${escapeHtml(expLabel)}</li>
         <li>Hours wanted: ${escapeHtml(formState.hoursWanted || "Not set")} (Min ${escapeHtml(formState.minimumHoursNeeded || "?")} hrs/wk)</li>
-        <li>Starting pay ($13.73/hr + generous employee discounts): ${formState.payComfort === "yes" ? "Confirmed" : formState.payComfort === "no" ? "Needs higher starting rate" : "Not confirmed"}</li>
+        <li>Starting pay ($${Number(storeConfig.payMin || 15.00).toFixed(2)}/hr + generous employee discounts): ${formState.payComfort === "yes" ? "Confirmed" : formState.payComfort === "no" ? "Needs higher starting rate" : "Not confirmed"}</li>
       </ul>
     </div>
     <div class="field-grid">
@@ -1263,7 +1263,7 @@ function renderSelectedApplicant(filteredApplicants = applicants) {
         <article class="detail-metric">
           <span>Pay fit</span>
           <strong>${escapeHtml(candidate.payFitLabel)}</strong>
-          <p>Expected $${Number(candidate.expectedPay || storeConfig.payMin || 13.73).toFixed(2)} / hr</p>
+          <p>Expected $${Number(candidate.expectedPay || storeConfig.payMin || 15.00).toFixed(2)} / hr</p>
         </article>
       </div>
 
@@ -1290,7 +1290,7 @@ function renderSelectedApplicant(filteredApplicants = applicants) {
           <li>Role applied for: <strong>${escapeHtml(candidate.position)}</strong></li>
           <li>Email: ${escapeHtml(candidate.email)}</li>
           <li>Phone: ${escapeHtml(candidate.phone || "Not provided")}</li>
-          <li>Starting pay expectation: $${Number(candidate.expectedPay || storeConfig.payMin || 13.73).toFixed(2)} / hr (Base rate $13.73/hr)</li>
+          <li>Starting pay expectation: $${Number(candidate.expectedPay || storeConfig.payMin || 15.00).toFixed(2)} / hr (Base rate $${Number(storeConfig.payMin || 15.00).toFixed(2)}/hr)</li>
           <li>Experience profile: ${candidate.experienceLevel === "first_job" ? "🌱 First-Time Job / Student" : "💼 Experienced Candidate"}</li>
           <li>Hours wanted: ${escapeHtml(candidate.hoursWanted)} (Minimum weekly needed: ${candidate.minimumHoursNeeded || 12} hrs)</li>
           <li>Employment type: ${escapeHtml(storeConfig.employmentType || "Part-time (12-35 hrs/wk)")}</li>
@@ -1418,7 +1418,7 @@ function printCandidateScorecard(candidate) {
           </tr>
           <tr>
             <td><strong>Phone:</strong> ${escapeHtml(candidate.phone || "N/A")} &bull; <strong>Email:</strong> ${escapeHtml(candidate.email)}</td>
-            <td><strong>Starting Pay Confirmed:</strong> $13.73 / hr &bull; <strong>Weekly Hours:</strong> ${escapeHtml(candidate.hoursWanted || "12-35")}</td>
+            <td><strong>Starting Pay Confirmed:</strong> $${Number(storeConfig.payMin || 15.00).toFixed(2)} / hr &bull; <strong>Weekly Hours:</strong> ${escapeHtml(candidate.hoursWanted || "12-35")}</td>
           </tr>
           <tr>
             <td><strong>Track:</strong> ${isFirstJob ? "🌱 First-Time Job / Student" : "💼 Prior Work Experience"}</td>
@@ -1500,7 +1500,7 @@ function printCandidateScorecard(candidate) {
         <div>
           <strong style="font-size: 9.5pt;">Store #0212 Hiring Recommendation:</strong><br>
           <span style="font-size: 9pt;">
-            [ &nbsp; ] <strong>HIRE</strong> (Offer $13.73/hr) &nbsp;&nbsp;&nbsp;&nbsp;
+            [ &nbsp; ] <strong>HIRE</strong> (Offer $${Number(storeConfig.payMin || 15.00).toFixed(2)}/hr) &nbsp;&nbsp;&nbsp;&nbsp;
             [ &nbsp; ] <strong>HOLD / BACKUP</strong> &nbsp;&nbsp;&nbsp;&nbsp;
             [ &nbsp; ] <strong>DECLINE</strong>
           </span>
@@ -1755,7 +1755,7 @@ function buildDemoApplicants() {
       hoursWanted: "20-29",
       minimumHoursNeeded: 16,
       startDate: "2026-05-03",
-      expectedPay: 13.73,
+      expectedPay: 15.00,
       payComfort: "yes",
       canLift: "yes",
       enjoysRetail: "yes",
@@ -1777,7 +1777,7 @@ function buildDemoApplicants() {
       hoursWanted: "10-19",
       minimumHoursNeeded: 10,
       startDate: "2026-05-10",
-      expectedPay: 13.73,
+      expectedPay: 15.00,
       payComfort: "yes",
       canLift: "yes",
       enjoysRetail: "yes",
@@ -1954,6 +1954,9 @@ function syncStoreBranding() {
   if (heroKicker) heroKicker.textContent = `Careers at ${storeConfig.name}`;
   if (managerTitle) managerTitle.textContent = `${storeConfig.location} hiring board`;
   if (checkpointRange) checkpointRange.textContent = `$${Number(storeConfig.payMin).toFixed(2)} / hr`;
+  document.querySelectorAll(".dynamic-pay-rate").forEach((el) => {
+    el.textContent = `$${Number(storeConfig.payMin).toFixed(2)} / hr`;
+  });
   if (checkpointRangeCaption) checkpointRangeCaption.textContent = `${storeConfig.employmentType} only. Typical weekly range is ${storeConfig.minimumHoursNeeded}-${storeConfig.maximumHoursOffered} hours.`;
 }
 
@@ -2320,7 +2323,7 @@ function getLocalPreviewApplicants() {
       authorized: "yes",
       hoursWanted: "20-29",
       minimumHoursNeeded: 15,
-      expectedPay: 13.73,
+      expectedPay: 15.00,
       payComfort: "yes",
       canLift: "yes",
       enjoysRetail: "yes",
@@ -2380,7 +2383,7 @@ function getLocalPreviewApplicants() {
       authorized: "yes",
       hoursWanted: "20-29",
       minimumHoursNeeded: 18,
-      expectedPay: 13.73,
+      expectedPay: 15.00,
       payComfort: "yes",
       canLift: "yes",
       enjoysRetail: "yes",
@@ -2443,7 +2446,7 @@ function getLocalPreviewApplicants() {
       authorized: "yes",
       hoursWanted: "10-19",
       minimumHoursNeeded: 12,
-      expectedPay: 13.73,
+      expectedPay: 15.00,
       payComfort: "yes",
       canLift: "yes",
       enjoysRetail: "yes",

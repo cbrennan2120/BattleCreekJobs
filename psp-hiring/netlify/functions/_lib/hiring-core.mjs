@@ -21,8 +21,8 @@ export const DEFAULT_STORE_CONFIG = {
   name: "Pet Supplies Plus Battle Creek",
   legalName: "Battle Creek Pets LLC",
   location: "Battle Creek",
-  payMin: 13.73,
-  payMax: 13.73,
+  payMin: 15.00,
+  payMax: 15.00,
   minimumHoursNeeded: 12,
   maximumHoursOffered: 35,
   employmentType: "Part-time",
@@ -708,7 +708,7 @@ export async function sendStoreNotificationEmail({ type, applicant, storeConfig 
 
       <div class="field">
         <div class="label">Position Applied For</div>
-        <div class="value">${position} (Starting Pay: $13.73/hr Base)</div>
+        <div class="value">${position} (Starting Pay: $${Number(config.payMin || 15.00).toFixed(2)}/hr Base)</div>
       </div>
 
       <div class="field">

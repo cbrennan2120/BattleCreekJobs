@@ -12,7 +12,7 @@ This document is the authoritative guide for AI agents working inside `psp-hirin
   - `Stock Team Member`: Stocking shelves, heavy carry-outs (up to 50 lbs), store recovery, ladders, cleaning.
   - `Cashier Team Member`: Front checkout register, neighbor interaction, register reconciliation, animal care support.
   - **Service Team Member**: **NEVER hired externally.** Service Team Members and shift leads are promoted from within the Stock/Cashier team.
-- **Pay Rate**: **\$13.73 / hour** starting wage (Michigan minimum wage base).
+- **Pay Rate**: **\$15.00 / hour** starting wage (2027 Michigan minimum wage base).
 - **Raises**: Team members are eligible for reviews and **raises twice a year up to 5%** based on reliability and store performance.
 - **Hours**: **Part-time only (12–35 hours/week)**. Saturday and Sunday availability are mandatory for store operational coverage; evenings are preferred.
 - **Store Notification Email**: **`psp0212@petsuppliesplus.com`** (must be notified automatically upon Level 1 and Level 2 submissions).

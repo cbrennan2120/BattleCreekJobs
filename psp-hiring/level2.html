@@ -264,14 +264,14 @@
 
                   <fieldset class="field" style="border: 0; padding: 0; margin-bottom: 24px;">
                     <legend style="font-weight: 700; margin-bottom: 10px;">Can you perform these essential functions with or without reasonable accommodation? <span style="color: var(--red);">*</span></legend>
-                    <div style="display: flex; gap: 24px;">
+                    <div style="display: flex; gap: 24px; flex-wrap: wrap;">
                       <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                        <input type="radio" name="physicalRequirements" value="Yes" required checked>
-                        <strong>Yes, I am comfortable with these duties</strong>
+                        <input type="radio" name="physicalRequirements" value="Yes" required>
+                        <strong>Yes, I can perform these essential duties with or without reasonable accommodation</strong>
                       </label>
                       <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="radio" name="physicalRequirements" value="No" required>
-                        <span>No, these would be difficult</span>
+                        <span>No, I am unable to perform these duties even with reasonable accommodation</span>
                       </label>
                     </div>
                   </fieldset>
@@ -281,7 +281,14 @@
                     <textarea id="first90Days" name="first90Days" rows="3" required placeholder="What strengths or work habits do you bring to Store #0212?"></textarea>
                   </div>
 
-                  <div class="field-grid" style="margin-top: 24px; background: var(--bg-soft); padding: 18px; border-radius: var(--radius-sm); border: 1px solid var(--line);">
+                  <div style="margin-top: 24px; background: #fffdf7; padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); font-size: 0.85rem; line-height: 1.55; color: var(--text);">
+                    <strong style="color: var(--green-deep); display: block; margin-bottom: 6px;">Applicant Certification, Reference Authorization &amp; At-Will Employment Notice</strong>
+                    <p style="margin: 0 0 8px;">By typing my full legal name below, I certify that all information provided in Step 1 and Step 2 of this application is true, complete, and accurate. I understand that any falsification, misrepresentation, or material omission may result in disqualification from consideration or termination of employment if hired.</p>
+                    <p style="margin: 0 0 8px;">I authorize <strong>Battle Creek Pets LLC</strong> (an independently owned and operated Pet Supplies Plus franchisee, Store #0212) to contact the references and prior employers listed in this application to verify my work history and qualifications.</p>
+                    <p style="margin: 0;">I understand that this application is not an employment contract and that, if hired, my employment with Battle Creek Pets LLC is <strong>at-will</strong> under Michigan law—meaning either Battle Creek Pets LLC or I may end the employment relationship at any time, with or without cause or advance notice.</p>
+                  </div>
+
+                  <div class="field-grid" style="margin-top: 16px; background: var(--bg-soft); padding: 18px; border-radius: var(--radius-sm); border: 1px solid var(--line);">
                     <div class="field">
                       <label for="applicantSignature">Applicant Digital Signature (Type Full Legal Name) <span style="color: var(--red);">*</span></label>
                       <input id="applicantSignature" name="applicantSignature" type="text" required placeholder="e.g. Jane Doe">
@@ -304,6 +311,10 @@
         </section>
       </section>
     </main>
+    <footer class="compliance-footer" style="max-width: 960px; margin: 28px auto 16px; padding: 16px 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); line-height: 1.55;">
+      <p style="margin: 0 0 8px;"><strong>Equal Employment Opportunity:</strong> Battle Creek Pets LLC (independently owned and operated Pet Supplies Plus franchisee, Store #0212) is an Equal Opportunity Employer and complies with federal and Michigan civil rights laws, including the Michigan Elliott-Larsen Civil Rights Act (ELCRA) and Persons with Disabilities Civil Rights Act (PWDCRA).</p>
+      <p style="margin: 0;"><strong>Michigan Accommodation Notice (PWDCRA):</strong> Under Michigan law, an employee or applicant who requires an accommodation for a disability must notify the employer in writing within 182 days after the need for accommodation is known or reasonably should be known.</p>
+    </footer>
   </div>
 
   <!-- Fallback Netlify Form for static crawling -->
