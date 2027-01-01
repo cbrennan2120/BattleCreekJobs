@@ -1,2 +1,10 @@
-/manager    /manager.html    200
-/manager/   /manager.html    200
+/manager                    https://psp.chrisbrennan.net/roster              301!
+/manager/                   https://psp.chrisbrennan.net/roster              301!
+/manager.html               https://psp.chrisbrennan.net/roster              301!
+/PSPNewHire/Orientation     https://psp.chrisbrennan.net/orientation/        301!
+/PSPNewHire/Orientation/*   https://psp.chrisbrennan.net/orientation/:splat  301!
+/netlify/*                  /index.html                                      404!
+/node_modules/*             /index.html                                      404!
+/*.md                       /index.html                                      404!
+/package.json               /index.html                                      404!
+/package-lock.json          /index.html                                      404!

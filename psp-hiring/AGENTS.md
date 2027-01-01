@@ -2,6 +2,8 @@
 
 This document is the authoritative guide for AI agents working inside `psp-hiring/` (`psp.battlecreekjobs.app`).
 
+> **Scope Boundary (Updated 2027-01-01):** `psp.battlecreekjobs.app` is dedicated exclusively to **public candidate hiring** (`/`, `/apply.html`, `/level2.html`) and the **Hiring Applicants pipeline** (`/admin.html`). Employee management, the Store #0212 Team Roster & Directory, New Hire Onboarding, and the New Hire Orientation Slide Deck now live on **`https://psp.chrisbrennan.net`** (`/roster` and `/orientation/`, with 301 redirects configured in `_redirects`).
+
 ---
 
 ## 1. Store #0212 Hiring Business Rules
